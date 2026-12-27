@@ -44,6 +44,20 @@ python wim_analysis_materials.py WIMData.csv 2024-03-05
 
 如需自动检测文件编码或生成 Word 报告，可分别安装 `chardet` 和 `python-docx`，再运行脚本。未安装 `chardet` 时，脚本按 UTF-8 读取。
 
+### 用示例核对结果
+
+没有原始数据时，可以用 [sample.csv](examples/sample.csv) 中的 4 条虚构记录试跑。脚本会覆盖 `output/` 中的同名文件，已有结果请先备份。
+
+```bash
+python wim_analysis_materials.py examples/sample.csv 2024-03-05
+```
+
+示例文件很小，看到文件大小警告后程序会继续运行。打开 `output/summary.txt`，可以核对以下结果。
+
+- 4 条记录中有 1 条车型为 `I`，统计时跳过。其余 3 辆车中，A 型有 2 辆，B 型有 1 辆。
+- 1 至 3 号车道共 2 辆，4 至 6 号车道共 1 辆。2 号车道的平均总重为 `(1500 + 2500) / 2 = 2000`。
+- 日期参数只影响单日逐小时统计。3 月 5 日 8 点这一小时有 2 辆车，其余小时均为 0。3 月 9 日的 A 型车仍计入总体和分车道统计。
+
 ## 结果说明
 
 - `output/summary.txt` 保存统计摘要。方向对比将 1 至 3 号车道归为一组，4 至 6 号归为另一组。
